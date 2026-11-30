@@ -85,9 +85,9 @@ export default function DepartmentsGrid({ selectedGeographicZone, onZoneSelect }
           <span className="text-xs font-bold text-amber-600 bg-amber-50 px-3 py-1 rounded-full uppercase tracking-wider">
             SITUADO EN EL DIRECTORIO DE EMPRESAS (JERARQUÍA DE ZONAS)
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
             Directorio de Mudanzas Local de Mendoza
-          </h2>
+          </h1>
           <p className="text-sm text-gray-500 max-w-xl mx-auto">
             Hacemos mudanzas locales en todos los distritos del Gran Mendoza, Valle de Uco y Zona Sur. Filtra por zona según tu punto de origen.
           </p>

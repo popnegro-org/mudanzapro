@@ -50,9 +50,9 @@ export default function Checklist() {
           <span className="text-xs font-bold text-amber-600 bg-amber-50 px-3 py-1 rounded-full uppercase tracking-wider">
             ORGANIZACIÓN TOTAL
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
             Checklist del Mudador Inteligente
-          </h2>
+          </h1>
           <p className="text-sm text-gray-500 max-w-xl mx-auto">
             Planifica tu cronograma para evitar descuidos de último minuto.
             Marca las tareas completadas a continuación.

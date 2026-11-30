@@ -89,7 +89,7 @@ export default function ServicesSection({ onPageSelect }: ServicesSectionProps) 
             className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl"
           >
             Servicios de mudanza
-          </h2>
+          </h1>
           <p className="text-base leading-7 text-gray-600 sm:text-lg">
             Entendé qué puede incluir un traslado antes de pedir presupuesto.
             No todos los servicios son necesarios en todas las mudanzas.
