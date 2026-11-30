@@ -8,7 +8,7 @@ type ApiResponse = {
   json(body: unknown): ApiResponse;
 };
 
-const SITE_URL = "https://mudanzapro.com.ar";
+const SITE_URL = "https://mudanzapro.vercel.app";
 
 export default function handler(_req: ApiRequest, res: ApiResponse) {
   const schemaGraph = {
