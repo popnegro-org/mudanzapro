@@ -105,35 +105,35 @@ El lint inicial tenía 394 advertencias de formato Prettier. Se resolvieron los 
 ## Bloqueos y pendientes de publicación
 
 1. **Pre-rendering/SSR/SSG:** sigue sin existir. La SPA usa rutas reales e inserta metadata por ruta con Helmet, pero las páginas internas siguen dependiendo de JavaScript para renderizar el contenido y sus metadatos dinámicos. El HTML estático de entrada contiene metadatos y JSON-LD base; no equivale a prerender completo.
-2. **Vercel Preview / Git Integration:** no se encontró un deployment de la rama candidata. El proyecto Vercel `mudanzapro` está conectado a `popnegro/mudanzapro`, mientras el repositorio solicitado y trabajado es `popnegro-org/mudanzapro`. No se modificó la conexión porque puede afectar el flujo de producción; requiere decisión operativa y autorización antes de reconectarla.
+2. **Vercel Preview / Git Integration:** resuelto. Vercel confirma que `mudanzapro` está vinculado a `popnegro-org/mudanzapro`. El deployment Preview de `seo/geo-technical-optimization` para el commit `390267d52b0f50bd487d0137bd75b93332bc9399` quedó en estado `READY`.
 3. **Variables de analítica:** cargar `VITE_GA_MEASUREMENT_ID` y `VITE_GSC_VERIFICATION_CODE` en los entornos Vercel correspondientes. El código no contiene IDs reales.
 4. **Dominio canónico:** se alineó con `https://mudanzapro.vercel.app`, único dominio verificado y asignado al proyecto Vercel inspeccionado. `mudanzapro.com.ar` no está asociado al proyecto y no se usa como canonical. Reconfirmar si en el futuro se incorpora un dominio propio.
-5. **QA visual/funcional en preview:** pendiente porque no hay deployment Vercel de esta rama. CI valida compilación y artefactos, pero no reemplaza una comprobación visual responsive en navegador.
+5. **QA visual/funcional en preview:** pendiente. El deployment está disponible, pero las protecciones SSO del proyecto y la falta de una sesión autenticada en el navegador de validación impiden inspeccionar la interfaz desde esta ejecución. CI y build no sustituyen QA visual responsive.
 
-**Estado:** IMPLEMENTACIÓN CANDIDATA — CI PASSED EN COMMIT PREVIO A LA ÚLTIMA ALINEACIÓN DE DOMINIO; REVALIDACIÓN PENDIENTE — PREVIEW Y QA VISUAL BLOQUEADOS POR LA CONEXIÓN GIT DE VERCEL — SIN MERGE NI CAMBIOS EN PRODUCCIÓN.
+**Estado:** IMPLEMENTACIÓN CANDIDATA — CI Y BUILD PASSED EN HEAD ACTUAL; PREVIEW READY; QA VISUAL/RESPONSIVE PENDIENTE POR PROTECCIÓN SSO — SIN MERGE NI CAMBIOS EN PRODUCCIÓN.
 
 
 ## Verificación de infraestructura y ajustes finales (2026-11-30)
 
 - Vercel confirma que `mudanzapro.vercel.app` está verificado y asociado al proyecto `mudanzapro`; no se encontró `mudanzapro.com.ar` en los dominios del proyecto.
-- El proyecto Vercel está conectado a `popnegro/mudanzapro`, no a `popnegro-org/mudanzapro`. No existe deployment de la rama `seo/geo-technical-optimization`.
+- La conexión Git se reconcilió: Vercel ahora reporta `popnegro-org/mudanzapro` como repositorio del proyecto. El Preview de la rama candidata fue generado correctamente.
 - Se alinearon `theme.config.ts`, metadatos, JSON-LD, API de sitemap/schema, robots.txt, sitemap.xml, llms.txt y el validador al dominio de producción efectivamente asignado.
 - Se corrigió la inyección de Search Console: si no hay token, se elimina la meta vacía; si existe, el validador exige coincidencia exacta.
 - GA4 usa el título definido por la ruta para page_view y evita depender del momento de actualización del DOM.
-- CI #46497976652 terminó SUCCESS en el commit indicado. Los cambios posteriores de dominio canónico requieren una nueva ejecución de CI.
+- GitHub Actions CI #46498427195 (run #141) terminó SUCCESS sobre el HEAD `390267d52b0f50bd487d0137bd75b93332bc9399`; el job `validate` ejecutó y aprobó `npm ci`, `npm run typecheck`, `npm run lint` y `npm run build`. Vercel build del mismo commit terminó READY y el validador SEO informó: metadata, JSON-LD, GSC opcional, GA4 loader, robots, sitemap y llms.txt correctos.
 - El archivo ZIP permanece versionado y no se elimina; la regla de exclusión ya existe, pero no afecta archivos previamente versionados.
 - No se cargaron IDs ficticios ni secretos. Sin variables reales, GA4 y GSC permanecen sin activar.
 - No hay pre-rendering/SSR/SSG: la salida continúa siendo SPA y los metadatos internos dependen de JavaScript/Helmet.
-- No se realizó QA visual de navegador en preview por ausencia de deployment de la rama.
+- El Preview existe, pero el acceso está protegido por SSO; no se obtuvo una sesión autenticada para realizar QA visual desde el navegador de validación.
 
-**Criterio de cierre:** no declarar la tarea PASSED hasta que CI vuelva a pasar en el último commit y se resuelva la conexión de Vercel para obtener preview y ejecutar QA visual responsive.
+**Criterio de cierre:** CI, build y conexión Git/Preview están verificados. No declarar cierre total hasta completar QA visual y funcional responsive en sesión autenticada, revisar variables reales de GA4/GSC y decidir si se implementa pre-rendering.
 
 
 ## Último ajuste de CI y estado de rama
 
 - La rama candidata queda 44 commits por delante de `main` después de esta actualización del informe y no tiene divergencia respecto de su base auditada.
 - Se amplió el trigger `push` de GitHub Actions para incluir `seo/**`, de modo que futuras actualizaciones de esta rama ejecuten typecheck, lint y build sin depender exclusivamente de un evento de PR.
-- El commit `2d0467f9614b9203a694e8e36634afe1c632e182` tiene CI #46497976652 SUCCESS (typecheck, lint y build). Los cambios posteriores de host canónico, artefactos, trigger de CI y este informe están en el HEAD actual posterior a `fbad05a92f26f6a6e2730ca0d110198a03e83447`; requieren evidencia de ejecución sobre ese HEAD.
-- GitHub rechazó crear un segundo PR porque ya existe uno asociado a `seo/geo-technical-optimization`; el buscador del conector no devolvió sus metadatos. No se creó un duplicado ni se fusionó nada.
+- El HEAD verificado `390267d52b0f50bd487d0137bd75b93332bc9399` tiene GitHub Actions CI #46498427195 (run #141) SUCCESS. El job `validate` completó `npm ci`, `npm run typecheck`, `npm run lint` y `npm run build`; el validador SEO integrado al build pasó.
+- PR existente identificado: [#15 — SEO/GEO técnico y analítica](https://github.com/popnegro-org/mudanzapro/pull/15), abierto contra `main`, 44 commits, no fusionado. No se creó un PR duplicado.
 
-**Estado actualizado:** código y documentación implementados en rama candidata; validación local de la versión previa PASSED; CI del HEAD actual pendiente de evidencia; preview y QA visual bloqueados por la integración Git de Vercel. `main` y producción permanecen sin cambios.
+**Estado actualizado (2026-11-30):** implementación candidata; CI y build verificados en el HEAD actual; Vercel conectado al repositorio correcto y Preview READY. QA visual/funcional sigue pendiente por protección SSO. El deployment de producción permanece en el commit `4f94036d30a10b70bb3f58ec12e54208086feee9`; no se realizó merge ni promoción.
