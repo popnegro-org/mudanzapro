@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import LeadManager from './components/LeadManager';
 import SeoManager from './components/SeoManager';
+import Analytics from './components/Analytics';
 import FAQSection from './components/FAQSection';
 import QuoteCalculator from './components/QuoteCalculator';
 import ServicesSection from './components/ServicesSection';
@@ -210,6 +211,8 @@ export default function App() {
   }, []);
 
   const navigate = (page: string) => {
+    const nextPath = page === 'inicio' ? '/' : `/${page}`;
+    if (window.location.pathname !== nextPath) window.history.pushState({}, '', nextPath);
     setActivePage(page);
     setMobileOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -234,6 +237,7 @@ export default function App() {
     <HelmetProvider>
       <div data-theme="light" className="min-h-screen bg-[#FAF9F5] text-[#12383A] antialiased">
         <SeoManager activeBrand={activeBrand} activePage={activePage} />
+        <Analytics activePage={activePage} />
         <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
           <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 sm:px-8 lg:px-10">
             <button onClick={() => navigate('inicio')} className="flex min-h-11 items-center gap-3 rounded-xl text-left" aria-label="Ir al inicio de MudanzaPro">
