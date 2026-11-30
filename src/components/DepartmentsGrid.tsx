@@ -83,13 +83,13 @@ export default function DepartmentsGrid({ selectedGeographicZone, onZoneSelect }
       <div className="max-w-7xl mx-auto space-y-12">
         <div className="text-center space-y-3">
           <span className="text-xs font-bold text-amber-600 bg-amber-50 px-3 py-1 rounded-full uppercase tracking-wider">
-            SITUADO EN EL DIRECTORIO DE EMPRESAS (JERARQUÍA DE ZONAS)
+            ZONAS PARA PLANIFICAR TU TRASLADO
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
-            Directorio de Mudanzas Local de Mendoza
+            Zonas para planificar una mudanza en Mendoza
           </h1>
           <p className="text-sm text-gray-500 max-w-xl mx-auto">
-            Hacemos mudanzas locales en todos los distritos del Gran Mendoza, Valle de Uco y Zona Sur. Filtra por zona según tu punto de origen.
+            Explorá las regiones y departamentos de Mendoza para preparar el recorrido de tu mudanza. La cobertura efectiva debe confirmarse con el proveedor.
           </p>
         </div>
 

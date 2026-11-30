@@ -84,7 +84,7 @@ export default function ServicesSection({ onPageSelect }: ServicesSectionProps) 
           <span className="inline-flex rounded-full border border-emerald-100 bg-emerald-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-700">
             Guía para planificar
           </span>
-          <h2
+          <h1
             id="servicios-title"
             className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl"
           >

@@ -236,7 +236,7 @@ export default function App() {
   return (
     <HelmetProvider>
       <div data-theme="light" className="min-h-screen bg-[#FAF9F5] text-[#12383A] antialiased">
-        <SeoManager activeBrand={activeBrand} activePage={activePage} />
+        <SeoManager activePage={activePage} />
         <Analytics activePage={activePage} />
         <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
           <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 sm:px-8 lg:px-10">
