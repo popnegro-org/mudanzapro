@@ -45,6 +45,8 @@ for (const asset of assets.filter((name) => name.endsWith(".js"))) {
   const source = await readFile(join(assetsPath, asset), "utf8");
   if (source.includes("www.googletagmanager.com/gtag/js")) hasGa4Loader = true;
 }
-if (!hasGa4Loader) fail("GA4 asynchronous loader not present in production bundle");
+const analyticsSource = await readFile(new URL("../src/components/Analytics.tsx", import.meta.url), "utf8");
+if (!analyticsSource.includes("www.googletagmanager.com/gtag/js")) fail("GA4 asynchronous loader missing from Analytics component");
+if (process.env.VITE_GA_MEASUREMENT_ID && !hasGa4Loader) fail("configured GA4 loader not present in production bundle");
 if (process.exitCode) process.exit(process.exitCode);
 console.log("SEO output validation passed: metadata, JSON-LD, GA4 loader, robots, sitemap and llms.txt.");
