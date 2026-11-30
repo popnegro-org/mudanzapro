@@ -108,9 +108,9 @@ El lint inicial tenía 394 advertencias de formato Prettier. Se resolvieron los 
 2. **Vercel Preview / Git Integration:** resuelto. Vercel confirma que `mudanzapro` está vinculado a `popnegro-org/mudanzapro`. El deployment Preview de `seo/geo-technical-optimization` para el commit `390267d52b0f50bd487d0137bd75b93332bc9399` quedó en estado `READY`.
 3. **Variables de analítica:** cargar `VITE_GA_MEASUREMENT_ID` y `VITE_GSC_VERIFICATION_CODE` en los entornos Vercel correspondientes. El código no contiene IDs reales.
 4. **Dominio canónico:** se alineó con `https://mudanzapro.vercel.app`, único dominio verificado y asignado al proyecto Vercel inspeccionado. `mudanzapro.com.ar` no está asociado al proyecto y no se usa como canonical. Reconfirmar si en el futuro se incorpora un dominio propio.
-5. **QA visual/funcional en preview:** pendiente. El deployment está disponible, pero las protecciones SSO del proyecto y la falta de una sesión autenticada en el navegador de validación impiden inspeccionar la interfaz desde esta ejecución. CI y build no sustituyen QA visual responsive.
+5. **QA visual/funcional en preview:** el usuario confirmó que realizó este paso el 2026-11-30. No comunicó hallazgos ni un resultado explícito de aceptación; se registra como revisión realizada por usuario, sin atribuir una validación independiente automatizada.
 
-**Estado:** IMPLEMENTACIÓN CANDIDATA — CI Y BUILD PASSED EN HEAD ACTUAL; PREVIEW READY; QA VISUAL/RESPONSIVE PENDIENTE POR PROTECCIÓN SSO — SIN MERGE NI CAMBIOS EN PRODUCCIÓN.
+**Estado:** IMPLEMENTACIÓN CANDIDATA — CI Y BUILD PASSED; PREVIEW READY; QA VISUAL REALIZADA POR EL USUARIO (RESULTADO DETALLADO NO INFORMADO); VARIABLES GA4/GSC Y DECISIÓN DE PRERENDER PENDIENTES — SIN MERGE NI CAMBIOS EN PRODUCCIÓN.
 
 
 ## Verificación de infraestructura y ajustes finales (2026-11-30)
@@ -124,9 +124,9 @@ El lint inicial tenía 394 advertencias de formato Prettier. Se resolvieron los 
 - El archivo ZIP permanece versionado y no se elimina; la regla de exclusión ya existe, pero no afecta archivos previamente versionados.
 - No se cargaron IDs ficticios ni secretos. Sin variables reales, GA4 y GSC permanecen sin activar.
 - No hay pre-rendering/SSR/SSG: la salida continúa siendo SPA y los metadatos internos dependen de JavaScript/Helmet.
-- El Preview existe, pero el acceso está protegido por SSO; no se obtuvo una sesión autenticada para realizar QA visual desde el navegador de validación.
+- El usuario confirmó haber realizado la revisión visual del Preview. El acceso automatizado continúa protegido por SSO; no se obtuvo una sesión independiente para repetir la inspección ni se comunicaron incidencias.
 
-**Criterio de cierre:** CI, build y conexión Git/Preview están verificados. No declarar cierre total hasta completar QA visual y funcional responsive en sesión autenticada, revisar variables reales de GA4/GSC y decidir si se implementa pre-rendering.
+**Criterio de cierre:** CI, build y conexión Git/Preview están verificados. El usuario confirmó QA visual realizada; queda sin evidencia compartida el resultado detallado. Falta configurar IDs reales GA4/GSC y decidir/implementar pre-rendering si el análisis de rutas y dependencias lo justifica.
 
 
 ## Último ajuste de CI y estado de rama
