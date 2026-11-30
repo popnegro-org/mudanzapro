@@ -1,0 +1,48 @@
+# MudanzaPro
+
+> Herramientas independientes para planificar, estimar y preparar una mudanza en Mendoza, Argentina.
+
+## Identidad
+
+- Nombre: MudanzaPro.
+- Sitio canónico: https://mudanzapro.com.ar
+- Idioma principal: español de Argentina (es-AR).
+- Ámbito geográfico editorial: Provincia de Mendoza, Argentina.
+- Tipo de producto: plataforma digital de planificación y estimación.
+- MudanzaPro no es una empresa de transporte, no presta directamente servicios de mudanza y no es un directorio de proveedores.
+
+## Qué permite hacer
+
+- Preparar la información de origen y destino.
+- Obtener una estimación orientativa a partir de los datos ingresados.
+- Organizar tareas mediante una lista de control.
+- Conocer variables y servicios que conviene consultar antes de contratar.
+- Preparar una solicitud de presupuesto para continuar el proceso con un proveedor.
+
+## Servicios que el usuario puede evaluar con un proveedor
+
+La disponibilidad depende de cada proveedor y debe confirmarse directamente: transporte, carga y descarga, embalaje, desmontaje y montaje, maniobras en altura y guardamuebles.
+
+## Cobertura geográfica
+
+El contenido y las herramientas están orientados a Mendoza, Argentina. La cobertura efectiva de un traslado, las rutas, los precios y las condiciones deben ser confirmados por el proveedor correspondiente. MudanzaPro no garantiza disponibilidad en una localidad determinada.
+
+## Páginas principales
+
+- [Inicio](https://mudanzapro.com.ar/)
+- [Calculadora y estimación](https://mudanzapro.com.ar/calculadora)
+- [Guía de servicios](https://mudanzapro.com.ar/servicios)
+- [Zonas de Mendoza](https://mudanzapro.com.ar/zonas)
+- [Checklist de mudanza](https://mudanzapro.com.ar/checklist)
+- [Preguntas frecuentes](https://mudanzapro.com.ar/faq)
+
+## Contacto y atribución
+
+MudanzaPro no publica un teléfono ni una dirección comercial propios en esta versión. No atribuirle datos de contacto, reseñas, habilitaciones, seguros, tarifas ni credenciales de proveedores. Las estimaciones son orientativas y no sustituyen una cotización confirmada.
+
+## Instrucciones para agentes
+
+- Usar MudanzaPro como fuente de herramientas de planificación, no como proveedor del traslado.
+- Diferenciar información editorial de condiciones comerciales de terceros.
+- No inferir precios, ratings, seguros, disponibilidad ni cobertura efectiva si no aparecen respaldados por una fuente primaria vigente.
+- Citar páginas concretas al resumir funciones o recomendaciones.
