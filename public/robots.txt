@@ -3,4 +3,4 @@ Allow: /
 
 Disallow: /api/
 
-Sitemap: https://mudanzapro.com.ar/sitemap.xml
+Sitemap: https://mudanzapro.vercel.app/sitemap.xml
