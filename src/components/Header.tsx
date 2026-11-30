@@ -17,12 +17,13 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { ComponentLoaderKeys } from "../componentTypes";
+import type { LucideIcon } from "lucide-react";
 import { ROUTES, getRouteById } from "../routes";
 
 const routeIcons: Record<
   string,
   {
-    icon: React.ComponentType;
+    icon: LucideIcon;
     colorClass: string;
     bgClass: string;
     label: string;
