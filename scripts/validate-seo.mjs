@@ -89,8 +89,8 @@ for (const route of prerenderedRoutes) {
 
   const canonicalPath = route === "/" ? "/" : route;
   if (!pageHtml.includes('data-prerendered="true"')) fail("SSR markup missing: " + route);
-  if (/style="[^"]*opacity:\\s*0(?:;|")/i.test(pageHtml)) fail("prerendered content hidden before hydration: " + route);
-  const h1Count = [...pageHtml.matchAll(/<h1(?:\\s|>)/gi)].length;
+  if (/style="[^"]*opacity:\s*0(?:;|")/i.test(pageHtml)) fail("prerendered content hidden before hydration: " + route);
+  const h1Count = [...pageHtml.matchAll(/<h1(?:\s|>)/gi)].length;
   if (h1Count !== 1) fail("route must contain exactly one h1: " + route);
   if (!pageHtml.includes('href="https://mudanzapro.vercel.app' + canonicalPath + '"')) {
     fail("route canonical missing or mismatched: " + route);
