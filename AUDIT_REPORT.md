@@ -23,7 +23,7 @@ La documentación `COBRANDING-MUDANZAS-MENDOZA.md` define a MudanzaPro como capa
 
 - `index.html` contiene description y robots básicos, pero no canonical, Open Graph, Twitter Cards ni verificación de Search Console.
 - `react-helmet-async` ya está instalado y `App.tsx` ya envuelve el árbol con `HelmetProvider`; no hace falta añadir otra dependencia.
-- `SeoManager.tsx` define title/description/canonical dinámicos. Las rutas internas usan fragmentos (`/#calculadora`) y `noindex`; la aplicación navega por estado y la URL de canonical se fija a `mudanzapro.vercel.app`, mientras `theme.config.ts` identifica `mudanzapro.com.ar`. La autoridad de dominio requiere confirmación de negocio; no se debe mezclar ambos dominios.
+- `SeoManager.tsx` define title/description/canonical dinámicos. Las rutas internas usan fragmentos (`/#calculadora`) y `noindex`; la aplicación navega por estado y la URL de canonical se fija a `mudanzapro.vercel.app`, mientras `theme.config.ts` identifica `mudanzapro.vercel.app`. La autoridad de dominio requiere confirmación de negocio; no se debe mezclar ambos dominios.
 - No hay pre-rendering/SSR/SSG configurado en Vite o Vercel. Los metadatos de Helmet se insertan en cliente, por lo que los crawlers que no ejecuten JS reciben solo el HTML base. Un pre-render real requiere un pipeline y estrategia de rutas; no se debe simularlo con metadatos dinámicos de cliente.
 - No existe `public/robots.txt`, `public/sitemap.xml` ni `public/llms.txt`.
 - `vercel.json` contiene rewrites para `/sitemap.xml` hacia `/api/sitemap` y un fallback SPA. Debe asegurarse el orden de rutas y no interceptar archivos estáticos.
@@ -86,8 +86,9 @@ Se actualizaron los encabezados principales de las vistas de Servicios, Checklis
 
 ## Validación final automatizada
 
-**Commit validado:** `d31c6b54acc927cf855fd66ab0d58952d2f6cf49`  
-**GitHub Actions:** [CI #46492013498 — SUCCESS](https://github.com/popnegro-org/mudanzapro/actions/runs/46492013498)
+**Último commit con CI completo:** `2d0467f9614b9203a694e8e36634afe1c632e182`  
+**GitHub Actions:** [CI #46497976652 — SUCCESS](https://github.com/popnegro-org/mudanzapro/actions/runs/46497976652)  
+**Alcance:** este CI validó typecheck, lint y build después de los ajustes de GA4 y Search Console; la alineación posterior del dominio canónico con el host de producción debe volver a validarse.
 
 | Check | Resultado | Evidencia |
 |---|---|---|
@@ -104,9 +105,25 @@ El lint inicial tenía 394 advertencias de formato Prettier. Se resolvieron los 
 ## Bloqueos y pendientes de publicación
 
 1. **Pre-rendering/SSR/SSG:** sigue sin existir. La SPA usa rutas reales e inserta metadata por ruta con Helmet, pero las páginas internas siguen dependiendo de JavaScript para renderizar el contenido y sus metadatos dinámicos. El HTML estático de entrada contiene metadatos y JSON-LD base; no equivale a prerender completo.
-2. **Vercel Preview:** no se encontró un deployment de la rama candidata. El proyecto Vercel `mudanzapro` aparece conectado a `popnegro/mudanzapro`, mientras el repositorio trabajado es `popnegro-org/mudanzapro`. Revisar/reconectar el Git Repository en Vercel antes de esperar previews automáticos.
+2. **Vercel Preview / Git Integration:** no se encontró un deployment de la rama candidata. El proyecto Vercel `mudanzapro` está conectado a `popnegro/mudanzapro`, mientras el repositorio solicitado y trabajado es `popnegro-org/mudanzapro`. No se modificó la conexión porque puede afectar el flujo de producción; requiere decisión operativa y autorización antes de reconectarla.
 3. **Variables de analítica:** cargar `VITE_GA_MEASUREMENT_ID` y `VITE_GSC_VERIFICATION_CODE` en los entornos Vercel correspondientes. El código no contiene IDs reales.
-4. **Dominio canónico:** se tomó `https://mudanzapro.com.ar` porque es el dominio declarado por `theme.config.ts`; confirmar que está asignado y verificado en el proyecto Vercel. El alias `mudanzapro.vercel.app` debe redirigir al canónico o quedar fuera de indexación.
+4. **Dominio canónico:** se alineó con `https://mudanzapro.vercel.app`, único dominio verificado y asignado al proyecto Vercel inspeccionado. `mudanzapro.com.ar` no está asociado al proyecto y no se usa como canonical. Reconfirmar si en el futuro se incorpora un dominio propio.
 5. **QA visual/funcional en preview:** pendiente porque no hay deployment Vercel de esta rama. CI valida compilación y artefactos, pero no reemplaza una comprobación visual responsive en navegador.
 
-**Estado:** IMPLEMENTACIÓN Y CI AUTOMATIZADA PASSED — PREVIEW/SEO RENDERING/CONFIGURACIÓN DE PRODUCCIÓN PENDIENTES — PR ABIERTO, SIN MERGE.
+**Estado:** IMPLEMENTACIÓN CANDIDATA — CI PASSED EN COMMIT PREVIO A LA ÚLTIMA ALINEACIÓN DE DOMINIO; REVALIDACIÓN PENDIENTE — PREVIEW Y QA VISUAL BLOQUEADOS POR LA CONEXIÓN GIT DE VERCEL — SIN MERGE NI CAMBIOS EN PRODUCCIÓN.
+
+
+## Verificación de infraestructura y ajustes finales (2026-11-30)
+
+- Vercel confirma que `mudanzapro.vercel.app` está verificado y asociado al proyecto `mudanzapro`; no se encontró `mudanzapro.com.ar` en los dominios del proyecto.
+- El proyecto Vercel está conectado a `popnegro/mudanzapro`, no a `popnegro-org/mudanzapro`. No existe deployment de la rama `seo/geo-technical-optimization`.
+- Se alinearon `theme.config.ts`, metadatos, JSON-LD, API de sitemap/schema, robots.txt, sitemap.xml, llms.txt y el validador al dominio de producción efectivamente asignado.
+- Se corrigió la inyección de Search Console: si no hay token, se elimina la meta vacía; si existe, el validador exige coincidencia exacta.
+- GA4 usa el título definido por la ruta para page_view y evita depender del momento de actualización del DOM.
+- CI #46497976652 terminó SUCCESS en el commit indicado. Los cambios posteriores de dominio canónico requieren una nueva ejecución de CI.
+- El archivo ZIP permanece versionado y no se elimina; la regla de exclusión ya existe, pero no afecta archivos previamente versionados.
+- No se cargaron IDs ficticios ni secretos. Sin variables reales, GA4 y GSC permanecen sin activar.
+- No hay pre-rendering/SSR/SSG: la salida continúa siendo SPA y los metadatos internos dependen de JavaScript/Helmet.
+- No se realizó QA visual de navegador en preview por ausencia de deployment de la rama.
+
+**Criterio de cierre:** no declarar la tarea PASSED hasta que CI vuelva a pasar en el último commit y se resuelva la conexión de Vercel para obtener preview y ejecutar QA visual responsive.
