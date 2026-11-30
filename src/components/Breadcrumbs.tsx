@@ -17,6 +17,7 @@ export default function Breadcrumbs({
   onBrandSelect,
   onPageSelect,
 }: BreadcrumbsProps) {
+  void activeBrand;
   const getPageLabel = (page: string): string => {
     switch (page) {
       case "calculadora":

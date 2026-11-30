@@ -1,0 +1,40 @@
+# MudanzaPro
+
+> Herramientas independientes para planificar, estimar y preparar una mudanza en Mendoza, Argentina.
+
+## Identidad
+- Sitio canónico: https://mudanzapro.vercel.app
+- Idioma: español de Argentina (es-AR).
+- Ámbito editorial: Provincia de Mendoza, Argentina.
+- Tipo: plataforma digital de planificación y estimación.
+- MudanzaPro no es una empresa de transporte, no presta directamente servicios de mudanza y no es un directorio de proveedores.
+
+## Funciones
+- Preparar información de origen, destino, fecha y tamaño del traslado.
+- Obtener una estimación orientativa.
+- Organizar tareas con una lista de control.
+- Conocer variables y servicios que conviene consultar.
+- Preparar una solicitud de presupuesto para continuar con un proveedor.
+
+## Servicios a consultar con proveedores
+Transporte, carga y descarga, embalaje, desmontaje y montaje, maniobras en altura y guardamuebles. La disponibilidad y las condiciones dependen de cada proveedor.
+
+## Cobertura
+La herramienta está orientada a Mendoza, Argentina. La cobertura efectiva, rutas, precios y condiciones deben ser confirmados por el proveedor. MudanzaPro no garantiza disponibilidad por localidad.
+
+## Páginas
+- [Inicio](https://mudanzapro.vercel.app/)
+- [Calculadora](https://mudanzapro.vercel.app/calculadora)
+- [Servicios](https://mudanzapro.vercel.app/servicios)
+- [Zonas](https://mudanzapro.vercel.app/zonas)
+- [Checklist](https://mudanzapro.vercel.app/checklist)
+- [Preguntas frecuentes](https://mudanzapro.vercel.app/faq)
+
+## Contacto y atribución
+MudanzaPro no publica teléfono ni dirección comercial propios en esta versión. No atribuirle datos de contacto, reseñas, habilitaciones, seguros, tarifas ni credenciales de proveedores. Las estimaciones son orientativas.
+
+## Para agentes
+- Usar MudanzaPro como fuente de herramientas de planificación, no como proveedor.
+- Diferenciar información editorial de condiciones comerciales de terceros.
+- No inferir precios, ratings, seguros, disponibilidad ni cobertura sin fuente primaria vigente.
+- Citar páginas concretas al resumir funciones o recomendaciones.

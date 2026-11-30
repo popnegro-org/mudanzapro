@@ -3,6 +3,7 @@ import { QuoteLead, BrandConfig, MoveSize } from "../types";
 import { DEPARTMENTS } from "../data";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import AddressAutocomplete from "./AddressAutocomplete";
+import { trackEvent } from "./Analytics";
 
 interface QuoteCalculatorProps {
   activeBrand: BrandConfig;
@@ -134,6 +135,7 @@ export default function QuoteCalculator({
       notes: notes.trim() || `Tamaño estimado: ${option.label}`,
     };
     onNewLeadCreated(lead);
+    trackEvent("quote_request_submit", { form_name: "quote_calculator" });
     setSuccess(true);
   };
 
