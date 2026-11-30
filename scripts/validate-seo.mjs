@@ -13,31 +13,37 @@ const [html, robots, sitemap, llms] = await Promise.all([
   read("index.html"), read("robots.txt"), read("sitemap.xml"), read("llms.txt"),
 ]);
 
-for (const [label, ok] of [
-  ["canonical", /<link\b[^>]*rel="canonical"[^>]*href="https:\/\/mudanzapro\.com\.ar\//.test(html)],
-  ["description", /<meta\b[^>]*name="description"[^>]*content="[^"]+"/.test(html)],
-  ["Open Graph", /property="og:title"/.test(html) && /property="og:description"/.test(html)],
-  ["Twitter card", /name="twitter:card"/.test(html)],
-  ["Search Console meta", /name="google-site-verification"/.test(html)],
-  ["JSON-LD", /type="application\/ld\+json"/.test(html)],
+const checks = [
+  ["canonical", html.includes('rel="canonical"') && html.includes('href="https://mudanzapro.com.ar/')],
+  ["description", html.includes('name="description"') && html.includes('content="Herramientas independientes')],
+  ["Open Graph", html.includes('property="og:title"') && html.includes('property="og:description"')],
+  ["Twitter card", html.includes('name="twitter:card"')],
+  ["Search Console meta", html.includes('name="google-site-verification"')],
+  ["JSON-LD", html.includes('type="application/ld+json"')],
   ["robots sitemap reference", robots.includes("https://mudanzapro.com.ar/sitemap.xml")],
   ["sitemap URLs", sitemap.includes("<urlset") && sitemap.includes("https://mudanzapro.com.ar/calculadora")],
   ["llms summary", llms.includes("# MudanzaPro") && llms.includes("no es una empresa de transporte")],
-]) if (!ok) fail(label);
+];
+for (const [label, ok] of checks) if (!ok) fail(label);
 
 if (html.includes("%VITE_GSC_VERIFICATION_CODE%")) fail("unresolved GSC placeholder");
-const jsonLdMatch = html.match(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/);
-if (jsonLdMatch) {
+
+const schemaMarker = 'type="application/ld+json"';
+const schemaMarkerIndex = html.indexOf(schemaMarker);
+const schemaTagStart = html.lastIndexOf("<script", schemaMarkerIndex);
+const schemaContentStart = html.indexOf(">", schemaMarkerIndex) + 1;
+const schemaContentEnd = html.indexOf("</script>", schemaContentStart);
+if (schemaMarkerIndex < 0 || schemaTagStart < 0 || schemaContentEnd < 0) {
+  fail("JSON-LD script not found");
+} else {
   try {
-    const graph = JSON.parse(jsonLdMatch[1])["@graph"] ?? [];
+    const graph = JSON.parse(html.slice(schemaContentStart, schemaContentEnd))["@graph"] ?? [];
     const types = graph.flatMap((entry) => Array.isArray(entry["@type"]) ? entry["@type"] : [entry["@type"]]);
     for (const type of ["Organization", "WebSite", "WebApplication"]) if (!types.includes(type)) fail(`JSON-LD missing ${type}`);
     if (types.includes("MovingCompany") || types.includes("LocalBusiness")) fail("neutral platform marked as a moving provider");
   } catch (error) {
     fail(`invalid JSON-LD: ${error.message}`);
   }
-} else {
-  fail("JSON-LD script not found");
 }
 
 const assetsPath = join(distPath, "assets");
