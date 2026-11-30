@@ -5,7 +5,11 @@ import { defineConfig, loadEnv } from "vite";
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
-  const verificationCode = process.env.VITE_GSC_VERIFICATION_CODE ?? env.VITE_GSC_VERIFICATION_CODE ?? "";
+  const verificationCode = (
+    process.env.VITE_GSC_VERIFICATION_CODE ??
+    env.VITE_GSC_VERIFICATION_CODE ??
+    ""
+  ).trim();
 
   return {
     plugins: [
@@ -16,7 +20,17 @@ export default defineConfig(({ mode }) => {
         transformIndexHtml: {
           order: "pre" as const,
           handler(html: string) {
-            return html.replace("%VITE_GSC_VERIFICATION_CODE%", verificationCode);
+            if (!verificationCode) {
+              return html.replace(
+                /\s*<meta\s+name="google-site-verification"\s+content="%VITE_GSC_VERIFICATION_CODE%"\s*\/?\s*>/i,
+                "",
+              );
+            }
+
+            return html.replace(
+              "%VITE_GSC_VERIFICATION_CODE%",
+              verificationCode,
+            );
           },
         },
       },
