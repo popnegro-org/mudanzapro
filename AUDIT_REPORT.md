@@ -1,0 +1,73 @@
+# Auditoría técnica inicial — MudanzaPro
+
+**Fecha:** 2026-11-30  
+**Rama auditada:** `main` (`4f94036`)  
+**Alcance:** inspección de solo lectura previa a la implementación SEO/GEO.
+
+## Resumen ejecutivo
+
+La aplicación es una SPA Vite + React 18 + TypeScript 5.8. Ya incluye `react-helmet-async`, un `SeoManager`, metadatos básicos y endpoints serverless para sitemap y Schema.org. No existe una carpeta `public/` ni evidencia de SSR/SSG o pre-rendering. La compilación inicial funciona, pero el lint inicial falla con 13 errores y 394 advertencias Prettier.
+
+La documentación `COBRANDING-MUDANZAS-MENDOZA.md` define a MudanzaPro como capa neutral de planificación y estimación, no como empresa de mudanzas ni directorio. Esta regla prevalece sobre el esquema heredado en `api/schema.ts`: no corresponde declarar a MudanzaPro como `MovingCompany` o `LocalBusiness`, ni atribuirle teléfonos, direcciones, reseñas, precios u ofertas de proveedores.
+
+## 1. Semántica HTML, accesibilidad y TypeScript
+
+- `src/App.tsx` y varios componentes contienen envoltorios genéricos `<div>`; parte de ellos son apropiados para layout, pero deben revisarse los límites de página para usar landmarks (`header`, `main`, `nav`, `footer`) donde expresen estructura real.
+- Hay más de un `<h1>` en el árbol fuente: `Hero`/`App` y `QuoteCalculator`. El número real por vista depende del renderizado condicional; requiere QA por ruta y no se puede concluir únicamente contando archivos.
+- `LazyImage.tsx` concentra las dos etiquetas `<img>`; revisar que ambas ramas mantengan `alt` contextual y no dupliquen imágenes decorativas como contenido.
+- `FAQSection.tsx` usa microdatos `FAQPage`/`Question`/`Answer`; es redundante con JSON-LD si se mantiene en ambos formatos y debe alinearse con las políticas vigentes de elegibilidad de resultados enriquecidos.
+- Errores ESLint iniciales (13): `api/schema.ts` (3), `api/sitemap.ts` (3), `Breadcrumbs.tsx` (1), `Header.tsx` (1), `LeadManager.tsx` (2), `TestimonialsSection.tsx` (2), más el resto de errores listados en el reporte JSON local de ESLint. Se observan usos de `any`, variable sin uso y comillas sin escapar.
+- El comando `npm run lint` ejecuta TypeScript y ESLint; falla por errores y 394 advertencias de formato Prettier.
+
+## 2. SEO técnico SPA / Vite
+
+- `index.html` contiene description y robots básicos, pero no canonical, Open Graph, Twitter Cards ni verificación de Search Console.
+- `react-helmet-async` ya está instalado y `App.tsx` ya envuelve el árbol con `HelmetProvider`; no hace falta añadir otra dependencia.
+- `SeoManager.tsx` define title/description/canonical dinámicos. Las rutas internas usan fragmentos (`/#calculadora`) y `noindex`; la aplicación navega por estado y la URL de canonical se fija a `mudanzapro.vercel.app`, mientras `theme.config.ts` identifica `mudanzapro.com.ar`. La autoridad de dominio requiere confirmación de negocio; no se debe mezclar ambos dominios.
+- No hay pre-rendering/SSR/SSG configurado en Vite o Vercel. Los metadatos de Helmet se insertan en cliente, por lo que los crawlers que no ejecuten JS reciben solo el HTML base. Un pre-render real requiere un pipeline y estrategia de rutas; no se debe simularlo con metadatos dinámicos de cliente.
+- No existe `public/robots.txt`, `public/sitemap.xml` ni `public/llms.txt`.
+- `vercel.json` contiene rewrites para `/sitemap.xml` hacia `/api/sitemap` y un fallback SPA. Debe asegurarse el orden de rutas y no interceptar archivos estáticos.
+- `api/sitemap.ts` todavía usa dominios y rutas heredadas de `empresasdemudanzas.com.ar`, `mudanzasmendoza.com.ar`, `mudanzasmiranda.com.ar` y enumera `directorio`; no refleja el dominio de MudanzaPro ni su identidad neutral.
+
+## 3. GEO y datos estructurados
+
+- `api/schema.ts` emite `MovingCompany`/`LocalBusiness`, dirección, coordenadas, teléfonos, correos, AggregateRating, priceRange, ofertas y relación parentOrganization para marcas heredadas. Estos datos no describen a MudanzaPro y parte de ellos no está sustentada en la fuente de verdad del cobranding.
+- El esquema también atribuye reseñas, precios y conteos de ofertas. No deben exponerse como hechos estructurados sin fuente verificable, visible y vigente.
+- `src/data.ts` incluye afirmaciones comerciales, precios, seguros, habilitaciones, GPS, reseñas y empresas recomendadas. La documentación de cobranding prohíbe reintroducir afirmaciones de proveedores sin fuente comercial verificable. Esto requiere revisión de contenido separada; la implementación SEO no debe reproducir esos claims en JSON-LD ni en `llms.txt`.
+- El contenido territorial identifica Mendoza y sus departamentos, pero algunos valores estadísticos y descripciones comerciales son afirmaciones sin evidencia visible.
+- No existe `llms.txt`.
+
+## 4. Analítica y Search Console
+
+- `GUIA_TECNICA_SEARCH_CONSOLE.md` describe verificación por DNS TXT para propiedad de dominio y meta tag o archivo HTML para prefijo de URL. La guía es genérica y todavía menciona arquitectura de directorio y subdominios; debe aplicarse solo la parte compatible con el dominio real de MudanzaPro.
+- No se encontró integración funcional de `gtag.js`, `gtag`, `G-...` ni `google-site-verification` en el código actual.
+- No hay `.env.example`; `.gitignore` ignora `.env*` y permite explícitamente `.env.example`.
+- Los identificadores reales deben permanecer como variables de entorno. Sin los valores de GA4 y GSC no se puede afirmar que la medición o verificación estén activas.
+
+## 5. Archivos y configuración
+
+- `mudanzapro (3).zip` está versionado en la raíz (763,342 bytes) aunque `.gitignore` ya contiene una regla para ignorarlo. Se conserva durante esta implementación: eliminarlo es una operación de limpieza no necesaria para SEO y debe decidirse por separado.
+- `package.json` incluye `react-helmet-async` y `npm run build`; no define `typecheck` ni pruebas.
+- `vercel.json` conserva endpoints `/api/schema` y `/api/sitemap`; los cambios deben mantenerlos o retirar referencias heredadas sin romper compatibilidad.
+
+## Validación de línea base (antes de cambios)
+
+| Check | Resultado | Detalle |
+|---|---|---|
+| `npm ci --no-audit --no-fund` | PASSED | 472 paquetes instalados |
+| `npm run lint` | FAILED | 13 errores ESLint y 394 advertencias Prettier |
+| `npx tsc --noEmit` | PASSED | Incluido en el script `lint` antes de ESLint |
+| `npm run build` | PASSED | Vite 6.4.3; 2,048 módulos; salida `dist/` |
+| Archivos de rastreo | FAILED | No hay carpeta `public/` ni archivos `robots.txt`, `sitemap.xml`, `llms.txt` |
+| Pre-rendering | NOT PRESENT | SPA cliente sin SSR/SSG |
+
+## Prioridades de implementación
+
+1. Conservar y ampliar el uso de `react-helmet-async`; corregir canonical/OG/Twitter por vista y dominio canónico explícito.
+2. Sustituir el esquema heredado de proveedor por un grafo JSON-LD neutral y veraz (`Organization`, `WebSite`, `WebApplication`, `Service`, `FAQPage`, `BreadcrumbList`) sin claims comerciales no verificados.
+3. Añadir `robots.txt`, sitemap estático coherente con rutas públicas y `llms.txt` en `public/`; conservar las rutas estáticas en Vercel.
+4. Añadir GA4 con carga asíncrona exclusiva en producción, page views por navegación y eventos de conversión sin datos personales.
+5. Añadir `.env.example`, corregir errores ESLint y automatizar checks de build/sitemap/JSON-LD.
+6. Ejecutar validación en rama candidata y abrir PR contra `main`; no fusionar.
+
+**Estado inicial:** `AUDIT COMPLETE — IMPLEMENTATION PENDING`.
