@@ -137,3 +137,28 @@ El lint inicial tenía 394 advertencias de formato Prettier. Se resolvieron los 
 - PR existente identificado: [#15 — SEO/GEO técnico y analítica](https://github.com/popnegro-org/mudanzapro/pull/15), abierto contra `main`, 45 commits, 30 archivos modificados, no fusionado. No se creó un PR duplicado.
 
 **Estado actualizado (2026-11-30):** el código de la candidata fue validado por CI #46498427195 en `390267d`; el HEAD `0b75535615108230d0b5e04a2e3049cf57f825cb` contiene solo actualización documental y también completó el build de Vercel con estado READY y validador SEO PASS. Vercel está conectado al repositorio correcto. QA visual/funcional sigue pendiente por protección SSO. El deployment de producción permanece en el commit `4f94036d30a10b70bb3f58ec12e54208086feee9`; no se realizó merge ni promoción.
+
+
+## Cierre posterior a PR #15 — 2026-11-30 (estado vigente)
+
+Esta sección reemplaza los estados históricos de "pendiente", "sin merge" y "variables por configurar" indicados anteriormente en este documento.
+
+### Integración y producción
+- PR #15 fue fusionado a `main` el 2026-11-30. Merge commit: `aec1c98a0ae2231312af94e19cd880f9a61939e9`.
+- El deployment de producción de Vercel asociado al merge commit terminó en estado `READY`: `dpl_EbguzroXNzhWSB57sjsbCv93oTzp`.
+- El deployment tiene los alias `https://mudanzapro.vercel.app`, `https://mudanzapro-popnegros-projects.vercel.app` y `https://mudanzapro-git-main-popnegros-projects.vercel.app`.
+- El log de producción confirma `npm run build` y `scripts/validate-seo.mjs` completados correctamente. El validador aprobó metadata, JSON-LD, verificación GSC, loader GA4, robots.txt, sitemap.xml y llms.txt.
+- GitHub Actions CI #147 (run ID `46510028701`) terminó SUCCESS sobre el commit candidato `55dee083684928ff9593f54717b222c3c6874a3b`; typecheck, lint y build pasaron. El build de producción sobre el merge commit terminó correctamente en Vercel.
+
+### GA4 y Search Console
+- `VITE_GA_MEASUREMENT_ID` y `VITE_GSC_VERIFICATION_CODE` están configuradas en Vercel para Preview y Production.
+- La build de Preview posterior a la configuración terminó READY y el validador confirmó la presencia del token de verificación y del loader GA4.
+- La build de producción posterior al merge también pasó la validación de GSC y GA4.
+- Pendiente de verificación externa: comprobar recepción de eventos en GA4 Realtime y confirmar la propiedad en Google Search Console. La compilación y la presencia de tags no prueban por sí solas la recepción o aceptación en los servicios de Google.
+
+### Pendientes técnicos
+- La aplicación sigue siendo una SPA Vite/React. No se implementó SSR/SSG ni prerender completo. Las páginas internas y sus metadatos específicos siguen dependiendo de JavaScript/Helmet. Se requiere una iniciativa separada para evaluar prerender seguro, considerando el hook de navegación que lee `window.location`, el almacenamiento local y el montaje de componentes interactivos.
+- La QA visual manual fue confirmada por el usuario, pero no se comunicó un resultado detallado ni una aceptación formal.
+- Los hallazgos Codex de PR #15 quedaron marcados como obsoletos por cambios posteriores en el HEAD revisado. Se verificó que el repositorio contiene los archivos estáticos y el HTML base que aquellos comentarios daban por ausentes; además, el build de producción y el validador SEO pasaron.
+
+**Estado vigente:** PR #15 MERGED; producción Vercel READY; CI del candidato PASS; build de producción PASS; variables GA4/GSC configuradas en Preview y Production. Confirmación de eventos/propiedad Google y prerender completo siguen pendientes. No se ejecutaron cambios destructivos ni rollback.
