@@ -71,3 +71,14 @@ La documentación `COBRANDING-MUDANZAS-MENDOZA.md` define a MudanzaPro como capa
 6. Ejecutar validación en rama candidata y abrir PR contra `main`; no fusionar.
 
 **Estado inicial:** `AUDIT COMPLETE — IMPLEMENTATION PENDING`.
+
+## Implementación en rama candidata
+
+La rama `seo/geo-technical-optimization` incluye metadatos base y por ruta, rutas SPA con pathname/history, JSON-LD neutral (`Organization`, `WebSite`, `WebApplication`, `Service`, `BreadcrumbList` y FAQPage alineada al contenido visible), archivos estáticos `robots.txt`, `sitemap.xml` y `llms.txt`, reglas de Vercel para servirlos sin rewrite a API, GA4 opcional de producción con eventos de conversión sin PII, token GSC por variable de entorno, script de validación de salida y correcciones de errores ESLint detectados.
+
+Se actualizaron los encabezados principales de las vistas de Servicios, Checklist, Zonas y FAQ. Se mantuvo el ZIP versionado y no se borró. Se evita deliberadamente marcar MudanzaPro como `MovingCompany` o `LocalBusiness` porque la fuente de verdad de cobranding la define como herramienta neutral.
+
+## Estado posterior a la implementación
+
+**IMPLEMENTED — CI VALIDATION PENDING.** El entorno de ejecución local temporal alcanzó el límite mensual de CPU y no permitió completar la segunda ronda de comandos. No se declara PASSED sin evidencias. El script `scripts/validate-seo.mjs` se ejecuta como parte de `npm run build`; GitHub Actions y la validación del PR deben confirmar typecheck, lint, build y artefactos generados.
+
