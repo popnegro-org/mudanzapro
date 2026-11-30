@@ -22,7 +22,7 @@ import { ROUTES, getRouteById } from "../routes";
 const routeIcons: Record<
   string,
   {
-    icon: React.ComponentType<any>;
+    icon: React.ComponentType;
     colorClass: string;
     bgClass: string;
     label: string;

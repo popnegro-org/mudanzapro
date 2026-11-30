@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { BrandConfig } from "../types";
 import { useWhatsAppForm } from "../hooks/useWhatsAppForm";
+import { trackEvent } from "./Analytics";
 
 interface WhatsAppWidgetProps {
   activeBrand: BrandConfig;
@@ -76,6 +77,7 @@ export default function WhatsAppWidget({
     }
 
     const text = `Hola ${activeBrand.name}! Mi nombre es ${waName}. Tengo una consulta: ${waMsg}`;
+    trackEvent("whatsapp_click", { placement: "floating_widget" });
     window.open(
       `https://wa.me/${activeBrand.phone.replace(/[^\d]/g, "")}?text=${encodeURIComponent(text)}`,
       "_blank",
