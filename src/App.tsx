@@ -275,7 +275,7 @@ export default function App({ helmetContext }: AppProps = {}) {
         </header>
 
         <main className="min-h-[60vh]">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div key={`${viewMode}-${activePage}`} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .18 }}>
               <React.Suspense fallback={<LoadingSpinner />}>{renderPage()}</React.Suspense>
             </motion.div>
