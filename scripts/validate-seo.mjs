@@ -10,7 +10,10 @@ const fail = (message) => {
 };
 
 const [html, robots, sitemap, llms] = await Promise.all([
-  read("index.html"), read("robots.txt"), read("sitemap.xml"), read("llms.txt"),
+  read("index.html"),
+  read("robots.txt"),
+  read("sitemap.xml"),
+  read("llms.txt"),
 ]);
 
 const checks = [
@@ -18,15 +21,22 @@ const checks = [
   ["description", html.includes('name="description"') && html.includes('content="Herramientas independientes')],
   ["Open Graph", html.includes('property="og:title"') && html.includes('property="og:description"')],
   ["Twitter card", html.includes('name="twitter:card"')],
-  ["Search Console meta", html.includes('name="google-site-verification"')],
   ["JSON-LD", html.includes('type="application/ld+json"')],
   ["robots sitemap reference", robots.includes("https://mudanzapro.com.ar/sitemap.xml")],
-  ["sitemap URLs", sitemap.includes("<urlset") && sitemap.includes("https://mudanzapro.com.ar/calculadora")],
+  ["sitemap URLs", sitemap.includes("<urlset") && sitemap.includes("https://mudanzapro.com.ar/calculadora") && sitemap.includes("</urlset>")],
   ["llms summary", llms.includes("# MudanzaPro") && llms.includes("no es una empresa de transporte")],
 ];
 for (const [label, ok] of checks) if (!ok) fail(label);
 
-if (html.includes("%VITE_GSC_VERIFICATION_CODE%")) fail("unresolved GSC placeholder");
+const configuredVerificationCode = (process.env.VITE_GSC_VERIFICATION_CODE ?? "").trim();
+const verificationMatch = html.match(/<meta\s+name="google-site-verification"\s+content="([^"]*)"\s*\/?\s*>/i);
+if (configuredVerificationCode) {
+  if (!verificationMatch || verificationMatch[1] !== configuredVerificationCode) {
+    fail("Search Console verification token missing or mismatched");
+  }
+} else if (verificationMatch || html.includes("%VITE_GSC_VERIFICATION_CODE%")) {
+  fail("empty or unresolved Search Console verification tag emitted");
+}
 
 const schemaMarker = 'type="application/ld+json"';
 const schemaMarkerIndex = html.indexOf(schemaMarker);
@@ -39,8 +49,12 @@ if (schemaMarkerIndex < 0 || schemaTagStart < 0 || schemaContentEnd < 0) {
   try {
     const graph = JSON.parse(html.slice(schemaContentStart, schemaContentEnd))["@graph"] ?? [];
     const types = graph.flatMap((entry) => Array.isArray(entry["@type"]) ? entry["@type"] : [entry["@type"]]);
-    for (const type of ["Organization", "WebSite", "WebApplication"]) if (!types.includes(type)) fail(`JSON-LD missing ${type}`);
-    if (types.includes("MovingCompany") || types.includes("LocalBusiness")) fail("neutral platform marked as a moving provider");
+    for (const type of ["Organization", "WebSite", "WebApplication"]) {
+      if (!types.includes(type)) fail(`JSON-LD missing ${type}`);
+    }
+    if (types.includes("MovingCompany") || types.includes("LocalBusiness")) {
+      fail("neutral platform marked as a moving provider");
+    }
   } catch (error) {
     fail(`invalid JSON-LD: ${error.message}`);
   }
@@ -54,7 +68,12 @@ for (const asset of assets.filter((name) => name.endsWith(".js"))) {
   if (source.includes("www.googletagmanager.com/gtag/js")) hasGa4Loader = true;
 }
 const analyticsSource = await readFile(new URL("../src/components/Analytics.tsx", import.meta.url), "utf8");
-if (!analyticsSource.includes("www.googletagmanager.com/gtag/js")) fail("GA4 asynchronous loader missing from Analytics component");
-if (process.env.VITE_GA_MEASUREMENT_ID && !hasGa4Loader) fail("configured GA4 loader not present in production bundle");
+if (!analyticsSource.includes("www.googletagmanager.com/gtag/js")) {
+  fail("GA4 asynchronous loader missing from Analytics component");
+}
+if (process.env.VITE_GA_MEASUREMENT_ID && !hasGa4Loader) {
+  fail("configured GA4 loader not present in production bundle");
+}
+
 if (process.exitCode) process.exit(process.exitCode);
-console.log("SEO output validation passed: metadata, JSON-LD, GA4 loader, robots, sitemap and llms.txt.");
+console.log("SEO output validation passed: metadata, JSON-LD, optional GSC verification, GA4 loader, robots, sitemap and llms.txt.");
