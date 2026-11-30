@@ -8,7 +8,7 @@ type ApiResponse = {
   send(body: string): ApiResponse;
 };
 
-const SITE_URL = "https://mudanzapro.com.ar";
+const SITE_URL = "https://mudanzapro.vercel.app";
 const PUBLIC_PATHS = ["/", "/calculadora", "/servicios", "/zonas", "/checklist", "/faq"];
 
 export default function handler(req: ApiRequest, res: ApiResponse) {
