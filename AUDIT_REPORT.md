@@ -131,9 +131,9 @@ El lint inicial tenía 394 advertencias de formato Prettier. Se resolvieron los 
 
 ## Último ajuste de CI y estado de rama
 
-- La rama candidata queda 44 commits por delante de `main` después de esta actualización del informe y no tiene divergencia respecto de su base auditada.
+- La rama candidata acumula 45 commits en el PR #15 respecto de `main`; la revisión de alcance permanece limitada a los 30 archivos reportados por GitHub.
 - Se amplió el trigger `push` de GitHub Actions para incluir `seo/**`, de modo que futuras actualizaciones de esta rama ejecuten typecheck, lint y build sin depender exclusivamente de un evento de PR.
 - El HEAD verificado `390267d52b0f50bd487d0137bd75b93332bc9399` tiene GitHub Actions CI #46498427195 (run #141) SUCCESS. El job `validate` completó `npm ci`, `npm run typecheck`, `npm run lint` y `npm run build`; el validador SEO integrado al build pasó.
-- PR existente identificado: [#15 — SEO/GEO técnico y analítica](https://github.com/popnegro-org/mudanzapro/pull/15), abierto contra `main`, 44 commits, no fusionado. No se creó un PR duplicado.
+- PR existente identificado: [#15 — SEO/GEO técnico y analítica](https://github.com/popnegro-org/mudanzapro/pull/15), abierto contra `main`, 45 commits, 30 archivos modificados, no fusionado. No se creó un PR duplicado.
 
-**Estado actualizado (2026-11-30):** implementación candidata; CI y build verificados en el HEAD actual; Vercel conectado al repositorio correcto y Preview READY. QA visual/funcional sigue pendiente por protección SSO. El deployment de producción permanece en el commit `4f94036d30a10b70bb3f58ec12e54208086feee9`; no se realizó merge ni promoción.
+**Estado actualizado (2026-11-30):** el código de la candidata fue validado por CI #46498427195 en `390267d`; el HEAD `0b75535615108230d0b5e04a2e3049cf57f825cb` contiene solo actualización documental y también completó el build de Vercel con estado READY y validador SEO PASS. Vercel está conectado al repositorio correcto. QA visual/funcional sigue pendiente por protección SSO. El deployment de producción permanece en el commit `4f94036d30a10b70bb3f58ec12e54208086feee9`; no se realizó merge ni promoción.
