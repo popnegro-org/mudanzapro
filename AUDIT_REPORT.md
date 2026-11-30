@@ -86,8 +86,8 @@ Se actualizaron los encabezados principales de las vistas de Servicios, Checklis
 
 ## Validación final automatizada
 
-**Commit validado:** `951849e76500fe1f81fb6ab2a91598ea1c0be986`  
-**GitHub Actions:** [CI #46491821385 — SUCCESS](https://github.com/popnegro-org/mudanzapro/actions/runs/46491821385)
+**Commit validado:** `d31c6b54acc927cf855fd66ab0d58952d2f6cf49`  
+**GitHub Actions:** [CI #46492013498 — SUCCESS](https://github.com/popnegro-org/mudanzapro/actions/runs/46492013498)
 
 | Check | Resultado | Evidencia |
 |---|---|---|
