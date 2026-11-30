@@ -43,9 +43,9 @@ export default function RecommendedCompanies({
           <span className="text-xs font-bold text-amber-700 bg-amber-50 px-3 py-1 rounded-full uppercase tracking-wider">
             MUDANZAPRO · QUÉ HACER
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
             Pasá de la información a la acción
-          </h2>
+          </h1>
           <p className="text-sm text-gray-500 max-w-2xl mx-auto leading-relaxed">
             MudanzaPro es la capa de planificación y conversión. Te ayuda a
             estimar, ordenar y preparar tu mudanza antes de solicitar una
