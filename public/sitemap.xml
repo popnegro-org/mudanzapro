@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mudanzapro.com.ar/</loc></url>
-  <url><loc>https://mudanzapro.com.ar/calculadora</loc></url>
-  <url><loc>https://mudanzapro.com.ar/servicios</loc></url>
-  <url><loc>https://mudanzapro.com.ar/zonas</loc></url>
-  <url><loc>https://mudanzapro.com.ar/checklist</loc></url>
-  <url><loc>https://mudanzapro.com.ar/faq</loc></url>
+  <url><loc>https://mudanzapro.vercel.app/</loc></url>
+  <url><loc>https://mudanzapro.vercel.app/calculadora</loc></url>
+  <url><loc>https://mudanzapro.vercel.app/servicios</loc></url>
+  <url><loc>https://mudanzapro.vercel.app/zonas</loc></url>
+  <url><loc>https://mudanzapro.vercel.app/checklist</loc></url>
+  <url><loc>https://mudanzapro.vercel.app/faq</loc></url>
 </urlset>
