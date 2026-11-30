@@ -14,8 +14,8 @@ const [html, robots, sitemap, llms] = await Promise.all([
 ]);
 
 for (const [label, ok] of [
-  ["canonical", /<link\\b[^>]*rel="canonical"[^>]*href="https:\/\/mudanzapro\\.com\\.ar\\//.test(html)],
-  ["description", /<meta\\b[^>]*name="description"[^>]*content="[^"]+"/.test(html)],
+  ["canonical", /<link\b[^>]*rel="canonical"[^>]*href="https:\/\/mudanzapro\.com\.ar\//.test(html)],
+  ["description", /<meta\b[^>]*name="description"[^>]*content="[^"]+"/.test(html)],
   ["Open Graph", /property="og:title"/.test(html) && /property="og:description"/.test(html)],
   ["Twitter card", /name="twitter:card"/.test(html)],
   ["Search Console meta", /name="google-site-verification"/.test(html)],
@@ -26,7 +26,7 @@ for (const [label, ok] of [
 ]) if (!ok) fail(label);
 
 if (html.includes("%VITE_GSC_VERIFICATION_CODE%")) fail("unresolved GSC placeholder");
-const jsonLdMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+const jsonLdMatch = html.match(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/);
 if (jsonLdMatch) {
   try {
     const graph = JSON.parse(jsonLdMatch[1])["@graph"] ?? [];
@@ -36,6 +36,8 @@ if (jsonLdMatch) {
   } catch (error) {
     fail(`invalid JSON-LD: ${error.message}`);
   }
+} else {
+  fail("JSON-LD script not found");
 }
 
 const assetsPath = join(distPath, "assets");
