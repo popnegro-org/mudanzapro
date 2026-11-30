@@ -14,8 +14,8 @@ const [html, robots, sitemap, llms] = await Promise.all([
 ]);
 
 for (const [label, ok] of [
-  ["canonical", /<link rel="canonical" href="https:\/\/mudanzapro\.com\.ar\//.test(html)],
-  ["description", /<meta name="description" content="[^"]+"/.test(html)],
+  ["canonical", /<link\\b[^>]*rel="canonical"[^>]*href="https:\/\/mudanzapro\\.com\\.ar\\//.test(html)],
+  ["description", /<meta\\b[^>]*name="description"[^>]*content="[^"]+"/.test(html)],
   ["Open Graph", /property="og:title"/.test(html) && /property="og:description"/.test(html)],
   ["Twitter card", /name="twitter:card"/.test(html)],
   ["Search Console meta", /name="google-site-verification"/.test(html)],
