@@ -82,3 +82,31 @@ Se actualizaron los encabezados principales de las vistas de Servicios, Checklis
 
 **IMPLEMENTED — CI VALIDATION PENDING.** El entorno de ejecución local temporal alcanzó el límite mensual de CPU y no permitió completar la segunda ronda de comandos. No se declara PASSED sin evidencias. El script `scripts/validate-seo.mjs` se ejecuta como parte de `npm run build`; GitHub Actions y la validación del PR deben confirmar typecheck, lint, build y artefactos generados.
 
+
+
+## Validación final automatizada
+
+**Commit validado:** `951849e76500fe1f81fb6ab2a91598ea1c0be986`  
+**GitHub Actions:** [CI #46491821385 — SUCCESS](https://github.com/popnegro-org/mudanzapro/actions/runs/46491821385)
+
+| Check | Resultado | Evidencia |
+|---|---|---|
+| `npm ci --no-audit --no-fund` | PASSED | Dependencias instaladas |
+| `npm run typecheck` | PASSED | `tsc --noEmit` |
+| `npm run lint` | PASSED | ESLint sin errores; se mantienen advertencias de formato heredadas, ocultas con `--quiet` |
+| `npm run build` | PASSED | Vite 6.4.3 |
+| Validación `dist/` | PASSED | Metadata, JSON-LD, loader GA4 en el código de analítica, robots, sitemap y llms.txt |
+| JSON-LD | PASSED | JSON válido; tipos Organization, WebSite y WebApplication; no declara MovingCompany/LocalBusiness |
+| Archivos estáticos | PASSED | robots.txt, sitemap.xml y llms.txt copiados a dist |
+
+El lint inicial tenía 394 advertencias de formato Prettier. Se resolvieron los 13 errores ESLint; el script de lint oculta las advertencias no bloqueantes, no las declara corregidas.
+
+## Bloqueos y pendientes de publicación
+
+1. **Pre-rendering/SSR/SSG:** sigue sin existir. La SPA usa rutas reales e inserta metadata por ruta con Helmet, pero las páginas internas siguen dependiendo de JavaScript para renderizar el contenido y sus metadatos dinámicos. El HTML estático de entrada contiene metadatos y JSON-LD base; no equivale a prerender completo.
+2. **Vercel Preview:** no se encontró un deployment de la rama candidata. El proyecto Vercel `mudanzapro` aparece conectado a `popnegro/mudanzapro`, mientras el repositorio trabajado es `popnegro-org/mudanzapro`. Revisar/reconectar el Git Repository en Vercel antes de esperar previews automáticos.
+3. **Variables de analítica:** cargar `VITE_GA_MEASUREMENT_ID` y `VITE_GSC_VERIFICATION_CODE` en los entornos Vercel correspondientes. El código no contiene IDs reales.
+4. **Dominio canónico:** se tomó `https://mudanzapro.com.ar` porque es el dominio declarado por `theme.config.ts`; confirmar que está asignado y verificado en el proyecto Vercel. El alias `mudanzapro.vercel.app` debe redirigir al canónico o quedar fuera de indexación.
+5. **QA visual/funcional en preview:** pendiente porque no hay deployment Vercel de esta rama. CI valida compilación y artefactos, pero no reemplaza una comprobación visual responsive en navegador.
+
+**Estado:** IMPLEMENTACIÓN Y CI AUTOMATIZADA PASSED — PREVIEW/SEO RENDERING/CONFIGURACIÓN DE PRODUCCIÓN PENDIENTES — PR ABIERTO, SIN MERGE.
