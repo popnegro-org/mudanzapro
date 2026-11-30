@@ -161,7 +161,7 @@ Esta sección reemplaza los estados históricos de "pendiente", "sin merge" y "v
 - La QA visual manual fue confirmada por el usuario, pero no se comunicó un resultado detallado ni una aceptación formal.
 - Los hallazgos Codex de PR #15 quedaron marcados como obsoletos por cambios posteriores en el HEAD revisado. Se verificó que el repositorio contiene los archivos estáticos y el HTML base que aquellos comentarios daban por ausentes; además, el build de producción y el validador SEO pasaron.
 
-**Estado vigente:** PR #15 MERGED; producción Vercel READY; CI del candidato PASS; build de producción PASS; variables GA4/GSC configuradas en Preview y Production. Confirmación de eventos/propiedad Google y prerender completo siguen pendientes. No se ejecutaron cambios destructivos ni rollback.
+**Estado vigente:** PR #15 MERGED; producción Vercel READY; CI del candidato PASS; build de producción PASS; variables GA4/GSC configuradas en Preview y Production. P0 de Google Analytics/Search Console: marcado DONE por el usuario. Windsor.ai queda fuera del alcance. El prerenderizado SEO se implementa y valida en Preview mediante PR #18. No se ejecutaron cambios destructivos ni rollback.
 
 ## Prerenderizado SEO por rutas — candidata (2026-11-30)
 
@@ -173,6 +173,21 @@ Esta sección reemplaza los estados históricos de "pendiente", "sin merge" y "v
 - /directorio se prerenderiza pero conserva noindex,follow y se excluye del sitemap. /contacto no se genera porque no tiene una vista de contenido independiente.
 - Validación local de candidata: npm ci --no-audit --no-fund, npm run typecheck, npm run lint, npm run build y git diff --check completados correctamente; el build informó prerender de las siete rutas y validación SEO PASS.
 - Hidratación automatizada con JSDOM de las siete rutas: PASS, sin errores de hidratación.
-- Pendiente de validación externa: confirmar que Vercel sirve cada ruta sin barra final mediante los rewrites y ejecutar QA responsive en Preview. No se ha publicado este cambio en producción ni fusionado a main.
+- Vercel Preview READY: las siete rutas responden HTTP 200 sin barra final; se verificaron HTML prerenderizado, title, description, canonical y JSON-LD por ruta.
+- QA funcional JSDOM: hidratación de las siete rutas, navegación interna, metadata dinámica, acordeón FAQ y menú móvil: PASS, sin errores de hidratación.
+- Pendiente: QA visual real en desktop y móvil. No se ha publicado este cambio en producción ni fusionado a main.
 
-**Estado de candidata:** PRERENDER IMPLEMENTADO — CI/VERCEL PREVIEW Y QA FUNCIONAL FINAL PENDIENTES.
+**Estado de candidata:** PRERENDER IMPLEMENTADO — CI, PREVIEW Y QA FUNCIONAL PASS; QA VISUAL PENDIENTE.
+
+## Dominio propio — bloqueo de disponibilidad (2026-11-30)
+
+- mudanzapro.com.ar no está asociado ni registrado en el equipo Vercel; no resuelve en DNS público y Vercel lo informa como no disponible para registro.
+- También se comprobaron mudanzapro.ar, mudanzaspro.com.ar, mudanzapro.com, mudanzapro.net.ar y mudanzapro.org.ar; todos figuran como no disponibles.
+- mudanzasmiranda.com.ar sí está configurado, pero ya pertenece a otro proyecto Vercel y redirige el dominio raíz a www. No se reutiliza porque MudanzaPro y Mudanzas Miranda mantienen roles de marca distintos.
+- No se compró, añadió ni modificó ningún dominio o registro DNS.
+- Para cerrar esta prioridad hace falta un dominio que el usuario posea o una nueva opción elegida y aprobada; luego se actualizan canonical, sitemap y propiedad de Search Console.
+
+## Pull requests preexistentes fuera del alcance de PR #18
+
+- PR #16 (Theme mudanzas): sigue abierto y no mergeable. Cambia el posicionamiento de MudanzaPro para presentarlo como plataforma de Mudanzas Miranda y utiliza mudanzapro.com.ar, que no está disponible. No integrar sin resolver posicionamiento, datos comerciales y dominio.
+- PR #7 (Routes API) y PR #9 (persistencia de leads): siguen abiertos y no mergeable, con bases anteriores a main. Contienen funcionalidades independientes no incorporadas en PR #18; requieren auditoría/rebase y validación específica antes de cualquier integración.
