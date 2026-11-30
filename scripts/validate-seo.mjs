@@ -17,13 +17,13 @@ const [html, robots, sitemap, llms] = await Promise.all([
 ]);
 
 const checks = [
-  ["canonical", html.includes('rel="canonical"') && html.includes('href="https://mudanzapro.com.ar/')],
+  ["canonical", html.includes('rel="canonical"') && html.includes('href="https://mudanzapro.vercel.app/')],
   ["description", html.includes('name="description"') && html.includes('content="Herramientas independientes')],
   ["Open Graph", html.includes('property="og:title"') && html.includes('property="og:description"')],
   ["Twitter card", html.includes('name="twitter:card"')],
   ["JSON-LD", html.includes('type="application/ld+json"')],
-  ["robots sitemap reference", robots.includes("https://mudanzapro.com.ar/sitemap.xml")],
-  ["sitemap URLs", sitemap.includes("<urlset") && sitemap.includes("https://mudanzapro.com.ar/calculadora") && sitemap.includes("</urlset>")],
+  ["robots sitemap reference", robots.includes("https://mudanzapro.vercel.app/sitemap.xml")],
+  ["sitemap URLs", sitemap.includes("<urlset") && sitemap.includes("https://mudanzapro.vercel.app/calculadora") && sitemap.includes("</urlset>")],
   ["llms summary", llms.includes("# MudanzaPro") && llms.includes("no es una empresa de transporte")],
 ];
 for (const [label, ok] of checks) if (!ok) fail(label);
