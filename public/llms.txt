@@ -3,7 +3,7 @@
 > Herramientas independientes para planificar, estimar y preparar una mudanza en Mendoza, Argentina.
 
 ## Identidad
-- Sitio canónico: https://mudanzapro.com.ar
+- Sitio canónico: https://mudanzapro.vercel.app
 - Idioma: español de Argentina (es-AR).
 - Ámbito editorial: Provincia de Mendoza, Argentina.
 - Tipo: plataforma digital de planificación y estimación.
@@ -23,12 +23,12 @@ Transporte, carga y descarga, embalaje, desmontaje y montaje, maniobras en altur
 La herramienta está orientada a Mendoza, Argentina. La cobertura efectiva, rutas, precios y condiciones deben ser confirmados por el proveedor. MudanzaPro no garantiza disponibilidad por localidad.
 
 ## Páginas
-- [Inicio](https://mudanzapro.com.ar/)
-- [Calculadora](https://mudanzapro.com.ar/calculadora)
-- [Servicios](https://mudanzapro.com.ar/servicios)
-- [Zonas](https://mudanzapro.com.ar/zonas)
-- [Checklist](https://mudanzapro.com.ar/checklist)
-- [Preguntas frecuentes](https://mudanzapro.com.ar/faq)
+- [Inicio](https://mudanzapro.vercel.app/)
+- [Calculadora](https://mudanzapro.vercel.app/calculadora)
+- [Servicios](https://mudanzapro.vercel.app/servicios)
+- [Zonas](https://mudanzapro.vercel.app/zonas)
+- [Checklist](https://mudanzapro.vercel.app/checklist)
+- [Preguntas frecuentes](https://mudanzapro.vercel.app/faq)
 
 ## Contacto y atribución
 MudanzaPro no publica teléfono ni dirección comercial propios en esta versión. No atribuirle datos de contacto, reseñas, habilitaciones, seguros, tarifas ni credenciales de proveedores. Las estimaciones son orientativas.
