@@ -127,3 +127,13 @@ El lint inicial tenía 394 advertencias de formato Prettier. Se resolvieron los 
 - No se realizó QA visual de navegador en preview por ausencia de deployment de la rama.
 
 **Criterio de cierre:** no declarar la tarea PASSED hasta que CI vuelva a pasar en el último commit y se resuelva la conexión de Vercel para obtener preview y ejecutar QA visual responsive.
+
+
+## Último ajuste de CI y estado de rama
+
+- La rama candidata está 40 commits por delante de `main` y no tiene divergencia respecto de su base auditada.
+- Se amplió el trigger `push` de GitHub Actions para incluir `seo/**`, de modo que futuras actualizaciones de esta rama ejecuten typecheck, lint y build sin depender exclusivamente de un evento de PR.
+- El commit `2d0467f9614b9203a694e8e36634afe1c632e182` tiene CI #46497976652 SUCCESS (typecheck, lint y build). Los cambios posteriores de host canónico, artefactos y trigger de CI aún requieren evidencia de ejecución sobre el HEAD actual `46846e358e91fb900f523b4ffb62bcb3eb948b19`.
+- GitHub rechazó crear un segundo PR porque ya existe uno asociado a `seo/geo-technical-optimization`; el buscador del conector no devolvió sus metadatos. No se creó un duplicado ni se fusionó nada.
+
+**Estado actualizado:** código y documentación implementados en rama candidata; validación local de la versión previa PASSED; CI del HEAD actual pendiente de evidencia; preview y QA visual bloqueados por la integración Git de Vercel. `main` y producción permanecen sin cambios.
