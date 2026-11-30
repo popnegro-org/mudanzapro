@@ -131,9 +131,9 @@ El lint inicial tenía 394 advertencias de formato Prettier. Se resolvieron los 
 
 ## Último ajuste de CI y estado de rama
 
-- La rama candidata está 40 commits por delante de `main` y no tiene divergencia respecto de su base auditada.
+- La rama candidata queda 44 commits por delante de `main` después de esta actualización del informe y no tiene divergencia respecto de su base auditada.
 - Se amplió el trigger `push` de GitHub Actions para incluir `seo/**`, de modo que futuras actualizaciones de esta rama ejecuten typecheck, lint y build sin depender exclusivamente de un evento de PR.
-- El commit `2d0467f9614b9203a694e8e36634afe1c632e182` tiene CI #46497976652 SUCCESS (typecheck, lint y build). Los cambios posteriores de host canónico, artefactos y trigger de CI aún requieren evidencia de ejecución sobre el HEAD actual `46846e358e91fb900f523b4ffb62bcb3eb948b19`.
+- El commit `2d0467f9614b9203a694e8e36634afe1c632e182` tiene CI #46497976652 SUCCESS (typecheck, lint y build). Los cambios posteriores de host canónico, artefactos, trigger de CI y este informe están en el HEAD actual posterior a `fbad05a92f26f6a6e2730ca0d110198a03e83447`; requieren evidencia de ejecución sobre ese HEAD.
 - GitHub rechazó crear un segundo PR porque ya existe uno asociado a `seo/geo-technical-optimization`; el buscador del conector no devolvió sus metadatos. No se creó un duplicado ni se fusionó nada.
 
 **Estado actualizado:** código y documentación implementados en rama candidata; validación local de la versión previa PASSED; CI del HEAD actual pendiente de evidencia; preview y QA visual bloqueados por la integración Git de Vercel. `main` y producción permanecen sin cambios.
