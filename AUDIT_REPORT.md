@@ -137,3 +137,22 @@ El lint inicial tenía 394 advertencias de formato Prettier. Se resolvieron los 
 - PR existente identificado: [#15 — SEO/GEO técnico y analítica](https://github.com/popnegro-org/mudanzapro/pull/15), abierto contra `main`, 45 commits, 30 archivos modificados, no fusionado. No se creó un PR duplicado.
 
 **Estado actualizado (2026-11-30):** el código de la candidata fue validado por CI #46498427195 en `390267d`; el HEAD `0b75535615108230d0b5e04a2e3049cf57f825cb` contiene solo actualización documental y también completó el build de Vercel con estado READY y validador SEO PASS. Vercel está conectado al repositorio correcto. QA visual/funcional sigue pendiente por protección SSO. El deployment de producción permanece en el commit `4f94036d30a10b70bb3f58ec12e54208086feee9`; no se realizó merge ni promoción.
+
+
+## Actualización de cierre técnico — 2026-11-30
+
+Esta sección prevalece sobre las referencias históricas anteriores a la configuración final de variables y al redeploy.
+
+- Se configuró en el proyecto Vercel `mudanzapro` la variable `VITE_GA_MEASUREMENT_ID` con el Measurement ID facilitado por el usuario, para Preview y Production.
+- Se creó `VITE_GSC_VERIFICATION_CODE` con el token facilitado por el usuario, para Preview y Production.
+- Se generó un nuevo deployment Preview del mismo commit candidato `55dee083684928ff9593f54717b222c3c6874a3b`, después de cargar las variables. Deployment: `dpl_BaFkbntUidLz7BwVyj3cGRm7BeCw`; URL: https://mudanzapro-pxhkk5zxy-popnegros-projects.vercel.app.
+- El deployment terminó en estado `READY`. El log confirma `npm run build`, Vite build y `scripts/validate-seo.mjs` completados correctamente. El validador informa que metadata, JSON-LD, GSC verification, GA4 loader, robots, sitemap y llms.txt pasan.
+- GitHub Actions CI run #147 (ID `46510028701`) para el mismo commit terminó `completed / success`. El estado de Vercel para ese commit también es `success`.
+- El Preview fue redeployado; la variable de producción quedó configurada, pero no se hizo deployment de producción ni se modificó el alias de producción.
+- No se verificó todavía recepción de eventos en GA4 Realtime ni la aceptación de propiedad por Google Search Console. El build y la presencia del loader/meta no demuestran por sí solos que Google haya recibido o aceptado la verificación.
+- La arquitectura sigue siendo SPA sin prerender/SSR/SSG. El prerender requiere una tarea separada de evaluación e implementación; no se ha introducido una migración de arquitectura en este cierre.
+- El usuario indicó que completó la revisión visual manual del Preview, sin compartir resultado o incidencias concretas.
+- El workspace remoto para ejecutar una auditoría adicional quedó bloqueado por el límite mensual de CPU de la cuenta. No se pudo usar para más comandos; no se declara como verificación ejecutada.
+- PR #15 permanece como PR existente contra `main`; no se creó duplicado, no se fusionó y no se promovió producción.
+
+**Estado:** CI y Preview con variables configuradas = PASSED/READY. Confirmación externa GA4 y Search Console = pendiente de comprobación en sus consolas. Prerender = pendiente de decisión/implementación. Producción y `main` = sin cambios.
