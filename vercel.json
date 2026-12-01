@@ -95,6 +95,30 @@
       "destination": "/api/sitemap"
     },
     {
+      "source": "/calculadora",
+      "destination": "/calculadora/index.html"
+    },
+    {
+      "source": "/servicios",
+      "destination": "/servicios/index.html"
+    },
+    {
+      "source": "/directorio",
+      "destination": "/directorio/index.html"
+    },
+    {
+      "source": "/zonas",
+      "destination": "/zonas/index.html"
+    },
+    {
+      "source": "/checklist",
+      "destination": "/checklist/index.html"
+    },
+    {
+      "source": "/faq",
+      "destination": "/faq/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

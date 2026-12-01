@@ -18,7 +18,7 @@ const [html, robots, sitemap, llms] = await Promise.all([
 
 const checks = [
   ["canonical", html.includes('rel="canonical"') && html.includes('href="https://mudanzapro.vercel.app/')],
-  ["description", html.includes('name="description"') && html.includes('content="Herramientas independientes')],
+  ["description", /<meta[^>]+name="description"[^>]+content="[^"]+"/i.test(html)],
   ["Open Graph", html.includes('property="og:title"') && html.includes('property="og:description"')],
   ["Twitter card", html.includes('name="twitter:card"')],
   ["JSON-LD", html.includes('type="application/ld+json"')],
@@ -75,5 +75,69 @@ if (process.env.VITE_GA_MEASUREMENT_ID && !hasGa4Loader) {
   fail("configured GA4 loader not present in production bundle");
 }
 
+
+const prerenderedRoutes = ["/", "/calculadora", "/servicios", "/directorio", "/zonas", "/checklist", "/faq"];
+for (const route of prerenderedRoutes) {
+  const relativePath = route === "/" ? "index.html" : route.slice(1) + "/index.html";
+  let pageHtml;
+  try {
+    pageHtml = await read(relativePath);
+  } catch {
+    fail("prerendered route missing: " + route);
+    continue;
+  }
+
+  const canonicalPath = route === "/" ? "/" : route;
+  if (!pageHtml.includes('data-prerendered="true"')) fail("SSR markup missing: " + route);
+  if (/style="[^"]*opacity:\s*0(?:;|")/i.test(pageHtml)) fail("prerendered content hidden before hydration: " + route);
+  const h1Count = [...pageHtml.matchAll(/<h1(?:\s|>)/gi)].length;
+  if (h1Count !== 1) fail("route must contain exactly one h1: " + route);
+  if (!pageHtml.includes('href="https://mudanzapro.vercel.app' + canonicalPath + '"')) {
+    fail("route canonical missing or mismatched: " + route);
+  }
+  if (!/<title[^>]*>[^<]+<\/title>/i.test(pageHtml)) fail("route title missing: " + route);
+  if (!/<meta[^>]+name="description"[^>]+content="[^"]+"/i.test(pageHtml)) {
+    fail("route description missing: " + route);
+  }
+
+  const routeSchema = pageHtml.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/i);
+  if (!routeSchema) {
+    fail("route JSON-LD missing: " + route);
+  } else {
+    try {
+      const graph = JSON.parse(routeSchema[1])["@graph"] ?? [];
+      const types = graph.flatMap((entry) => Array.isArray(entry["@type"]) ? entry["@type"] : [entry["@type"]]);
+      if (!types.includes("Organization") || !types.includes("WebSite") || !types.includes("WebApplication")) {
+        fail("route JSON-LD base graph incomplete: " + route);
+      }
+      if (route === "/faq" && !types.includes("FAQPage")) fail("FAQ JSON-LD missing FAQPage");
+    } catch (error) {
+      fail("invalid route JSON-LD (" + route + "): " + error.message);
+    }
+  }
+
+  if (route === "/directorio" && !/name="robots"[^>]+content="noindex,follow"/i.test(pageHtml)) {
+    fail("directorio must remain noindex");
+  }
+}
+
+const vercelConfig = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
+const routeRewrites = ["/calculadora", "/servicios", "/directorio", "/zonas", "/checklist", "/faq"];
+for (const route of routeRewrites) {
+  const expectedDestination = route + "/index.html";
+  if (!vercelConfig.rewrites.some((rewrite) => rewrite.source === route && rewrite.destination === expectedDestination)) {
+    fail("Vercel route rewrite missing: " + route);
+  }
+}
+
+const indexableRoutes = ["/", "/calculadora", "/servicios", "/zonas", "/checklist", "/faq"];
+for (const route of indexableRoutes) {
+  const sitemapUrl = "https://mudanzapro.vercel.app" + (route === "/" ? "/" : route);
+  if (!sitemap.includes("<loc>" + sitemapUrl + "</loc>")) fail("sitemap route missing: " + route);
+}
+if (sitemap.includes("https://mudanzapro.vercel.app/directorio")) {
+  fail("noindex directory route must not appear in sitemap");
+}
+
 if (process.exitCode) process.exit(process.exitCode);
-console.log("SEO output validation passed: metadata, JSON-LD, optional GSC verification, GA4 loader, robots, sitemap and llms.txt.");
+console.log("SEO output validation passed: prerendered routes, route metadata, JSON-LD, optional GSC verification, GA4 loader, robots, sitemap and llms.txt.");

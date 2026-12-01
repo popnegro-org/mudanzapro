@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
-import { HelmetProvider } from 'react-helmet-async';
+import { HelmetProvider, type HelmetServerState } from 'react-helmet-async';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -184,7 +184,11 @@ function Home({ onNavigate }: { onNavigate: (page: string) => void }) {
   );
 }
 
-export default function App() {
+interface AppProps {
+  helmetContext?: { helmet?: HelmetServerState };
+}
+
+export default function App({ helmetContext }: AppProps = {}) {
   const { leads, handleNewLeadCreated, handleUpdateLeadStatus, handleDeleteLead } = useLeads();
   const { activePage, setActivePage, selectedGeographicZone, setSelectedGeographicZone, viewMode, setViewMode } = useAppNavigation();
   const [mobileOpen, setMobileOpen] = React.useState(false);
@@ -234,7 +238,7 @@ export default function App() {
   };
 
   return (
-    <HelmetProvider>
+    <HelmetProvider context={helmetContext}>
       <div data-theme="light" className="min-h-screen bg-[#FAF9F5] text-[#12383A] antialiased">
         <SeoManager activePage={activePage} />
         <Analytics activePage={activePage} />
@@ -271,7 +275,7 @@ export default function App() {
         </header>
 
         <main className="min-h-[60vh]">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div key={`${viewMode}-${activePage}`} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .18 }}>
               <React.Suspense fallback={<LoadingSpinner />}>{renderPage()}</React.Suspense>
             </motion.div>
