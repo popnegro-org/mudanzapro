@@ -227,6 +227,7 @@ export default function App({ helmetContext }: AppProps = {}) {
     if (viewMode === 'dashboard') {
       return <LeadManager leads={leads} onUpdateLeadStatus={handleUpdateLeadStatus} onDeleteLead={handleDeleteLead} />;
     }
+    if (activePage === 'inicio') return <ServiceUnavailablePage />;
     switch (activePage) {
       case 'calculadora': return <QuoteCalculator activeBrand={activeBrand} onNewLeadCreated={handleNewLeadCreated} onZoneSelect={setSelectedGeographicZone} onViewModeChange={setViewMode} />;
       case 'servicios': return <ServicesSection onPageSelect={navigate} />;
@@ -239,7 +240,7 @@ export default function App({ helmetContext }: AppProps = {}) {
     }
   };
 
-  const isUnavailablePage = activePage === 'indisponible' && viewMode !== 'dashboard';
+  const isUnavailablePage = ['inicio', 'indisponible'].includes(activePage) && viewMode !== 'dashboard';
 
   return (
     <HelmetProvider context={helmetContext}>

@@ -11,7 +11,7 @@ export default function ServiceUnavailablePage() {
   };
 
   return (
-    <main className="relative grid min-h-screen place-items-center overflow-hidden bg-[#FAF9F5] px-5 py-12 text-[#12383A]">
+    <div className="relative grid min-h-screen place-items-center overflow-hidden bg-[#FAF9F5] px-5 py-12 text-[#12383A]">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -left-32 -top-40 h-96 w-96 rounded-full bg-[#07BE8A]/10 blur-[110px]" />
         <div className="absolute -bottom-48 -right-24 h-[30rem] w-[30rem] rounded-full bg-[#06434A]/[0.07] blur-[130px]" />
@@ -51,6 +51,6 @@ export default function ServiceUnavailablePage() {
           <span className="font-mono">MP-503</span><span aria-hidden="true">·</span><span>MudanzaPro</span>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
