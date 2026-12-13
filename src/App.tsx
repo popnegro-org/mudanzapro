@@ -26,6 +26,7 @@ import { BrandConfig } from './types';
 import { useLeads } from './hooks/useLeads';
 import { useAppNavigation } from './hooks/useAppNavigation';
 import { themeConfig } from './theme/theme.config';
+import ServiceUnavailablePage from './pages/ServiceUnavailablePage';
 
 const neutralBrand: BrandConfig = {
   ...BRANDS.empresas,
@@ -233,16 +234,19 @@ export default function App({ helmetContext }: AppProps = {}) {
       case 'zonas': return <DepartmentsGrid selectedGeographicZone={selectedGeographicZone} onZoneSelect={(zone) => { setSelectedGeographicZone(zone); navigate('calculadora'); }} />;
       case 'checklist': return <Checklist />;
       case 'faq': return <FAQSection />;
+      case 'indisponible': return <ServiceUnavailablePage />;
       default: return <Home onNavigate={navigate} />;
     }
   };
+
+  const isUnavailablePage = activePage === 'indisponible' && viewMode !== 'dashboard';
 
   return (
     <HelmetProvider context={helmetContext}>
       <div data-theme="light" className="min-h-screen bg-[#FAF9F5] text-[#12383A] antialiased">
         <SeoManager activePage={activePage} />
         <Analytics activePage={activePage} />
-        <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
+        {!isUnavailablePage && <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
           <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 sm:px-8 lg:px-10">
             <button onClick={() => navigate('inicio')} className="flex min-h-11 items-center gap-3 rounded-xl text-left" aria-label="Ir al inicio de MudanzaPro">
               <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#06434A] text-white shadow-sm"><Truck className="h-5 w-5" /></span>
@@ -272,7 +276,7 @@ export default function App({ helmetContext }: AppProps = {}) {
               </div>
             </div>
           )}
-        </header>
+        </header>}
 
         <main className="min-h-[60vh]">
           <AnimatePresence mode="wait" initial={false}>
@@ -282,7 +286,7 @@ export default function App({ helmetContext }: AppProps = {}) {
           </AnimatePresence>
         </main>
 
-        <footer className="border-t border-[var(--theme-border)] bg-[var(--theme-background)] text-[var(--theme-text)]">
+        {!isUnavailablePage && <footer className="border-t border-[var(--theme-border)] bg-[var(--theme-background)] text-[var(--theme-text)]">
           <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-10">
             <div className="grid gap-10 lg:grid-cols-[1.2fr_.8fr] lg:items-start">
               <div className="max-w-xl">
@@ -320,7 +324,7 @@ export default function App({ helmetContext }: AppProps = {}) {
               <span>Herramienta independiente de planificación.</span>
             </div>
           </div>
-        </footer>
+        </footer>}
       </div>
     </HelmetProvider>
   );

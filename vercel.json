@@ -119,6 +119,10 @@
       "destination": "/faq/index.html"
     },
     {
+      "source": "/indisponible",
+      "destination": "/indisponible/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

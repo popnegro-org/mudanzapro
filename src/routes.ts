@@ -73,6 +73,12 @@ export const ALL_ROUTES: RouteConfig[] = [
       "Respuestas prácticas para preparar y solicitar un presupuesto de mudanza.",
   },
   {
+    id: "indisponible",
+    label: "Servicio no disponible",
+    seoTitle: "Servicio temporalmente no disponible | MudanzaPro",
+    seoDescription: "El servicio de MudanzaPro no puede responder en este momento. Intentá nuevamente en unos instantes.",
+  },
+  {
     id: "contacto",
     label: "Presupuesto",
     seoTitle: "Solicitar presupuesto de mudanza | MudanzaPro",

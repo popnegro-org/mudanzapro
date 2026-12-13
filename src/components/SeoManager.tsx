@@ -86,7 +86,7 @@ const SeoManager: React.FC<SeoManagerProps> = ({ activePage }) => {
   const canonicalUrl = activePage === "inicio" ? `${baseUrl}/` : `${baseUrl}/${activePage}`;
   const title = route?.seoTitle ?? "MudanzaPro — Planificá tu mudanza";
   const description = route?.seoDescription ?? "Herramientas para planificar, estimar y preparar una mudanza en Mendoza.";
-  const robots = ["directorio", "contacto"].includes(activePage) ? "noindex,follow" : "index,follow";
+  const robots = ["directorio", "contacto", "indisponible"].includes(activePage) ? "noindex,follow" : "index,follow";
   const structuredData = buildStructuredData(activePage, title);
 
   return (
