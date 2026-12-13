@@ -89,6 +89,7 @@ for (const route of prerenderedRoutes) {
 
   const canonicalPath = route === "/" ? "/" : route;
   if (!pageHtml.includes('data-prerendered="true"')) fail("SSR markup missing: " + route);
+  if (["/", "/indisponible"].includes(route) && (!pageHtml.includes("ERROR 503") || !pageHtml.includes("Estamos teniendo problemas de conexión."))) fail("503 outage page missing from " + route);
   if (/style="[^"]*opacity:\s*0(?:;|")/i.test(pageHtml)) fail("prerendered content hidden before hydration: " + route);
   const h1Count = [...pageHtml.matchAll(/<h1(?:\s|>)/gi)].length;
   if (h1Count !== 1) fail("route must contain exactly one h1: " + route);
@@ -116,7 +117,7 @@ for (const route of prerenderedRoutes) {
     }
   }
 
-  if (["/directorio", "/indisponible"].includes(route) && !/name="robots"[^>]+content="noindex,follow"/i.test(pageHtml)) {
+  if (["/", "/directorio", "/indisponible"].includes(route) && !/name="robots"[^>]+content="noindex,follow"/i.test(pageHtml)) {
     fail(route + " must remain noindex");
   }
 }
@@ -130,10 +131,13 @@ for (const route of routeRewrites) {
   }
 }
 
-const indexableRoutes = ["/", "/calculadora", "/servicios", "/zonas", "/checklist", "/faq"];
+const indexableRoutes = ["/calculadora", "/servicios", "/zonas", "/checklist", "/faq"];
 for (const route of indexableRoutes) {
   const sitemapUrl = "https://mudanzapro.vercel.app" + (route === "/" ? "/" : route);
   if (!sitemap.includes("<loc>" + sitemapUrl + "</loc>")) fail("sitemap route missing: " + route);
+}
+if (sitemap.includes("https://mudanzapro.vercel.app/</loc>")) {
+  fail("temporary 503 homepage must not appear in sitemap");
 }
 if (sitemap.includes("https://mudanzapro.vercel.app/directorio")) {
   fail("noindex directory route must not appear in sitemap");
