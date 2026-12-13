@@ -82,11 +82,12 @@ function buildStructuredData(activePage: string, title: string) {
 }
 
 const SeoManager: React.FC<SeoManagerProps> = ({ activePage }) => {
-  const route = getRouteById(activePage) ?? getRouteById("inicio");
+  const isHomeOutage = activePage === "inicio";
+  const route = getRouteById(isHomeOutage ? "indisponible" : activePage) ?? getRouteById("inicio");
   const canonicalUrl = activePage === "inicio" ? `${baseUrl}/` : `${baseUrl}/${activePage}`;
   const title = route?.seoTitle ?? "MudanzaPro — Planificá tu mudanza";
   const description = route?.seoDescription ?? "Herramientas para planificar, estimar y preparar una mudanza en Mendoza.";
-  const robots = ["directorio", "contacto", "indisponible"].includes(activePage) ? "noindex,follow" : "index,follow";
+  const robots = ["inicio", "directorio", "contacto", "indisponible"].includes(activePage) ? "noindex,follow" : "index,follow";
   const structuredData = buildStructuredData(activePage, title);
 
   return (
