@@ -7,7 +7,7 @@ import { createServer } from "vite";
 
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = join(rootDir, "dist");
-const routes = ["/", "/calculadora", "/servicios", "/directorio", "/zonas", "/checklist", "/faq"];
+const routes = ["/", "/calculadora", "/servicios", "/directorio", "/zonas", "/checklist", "/faq", "/indisponible"];
 
 const vite = await createServer({
   configFile: join(rootDir, "vite.config.ts"),
