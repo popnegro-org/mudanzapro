@@ -116,8 +116,8 @@ for (const route of prerenderedRoutes) {
     }
   }
 
-  if (route === "/directorio" && !/name="robots"[^>]+content="noindex,follow"/i.test(pageHtml)) {
-    fail("directorio must remain noindex");
+  if (["/directorio", "/indisponible"].includes(route) && !/name="robots"[^>]+content="noindex,follow"/i.test(pageHtml)) {
+    fail(route + " must remain noindex");
   }
 }
 
