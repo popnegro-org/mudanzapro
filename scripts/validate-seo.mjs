@@ -76,7 +76,7 @@ if (process.env.VITE_GA_MEASUREMENT_ID && !hasGa4Loader) {
 }
 
 
-const prerenderedRoutes = ["/", "/calculadora", "/servicios", "/directorio", "/zonas", "/checklist", "/faq"];
+const prerenderedRoutes = ["/", "/calculadora", "/servicios", "/directorio", "/zonas", "/checklist", "/faq", "/indisponible"];
 for (const route of prerenderedRoutes) {
   const relativePath = route === "/" ? "index.html" : route.slice(1) + "/index.html";
   let pageHtml;
@@ -122,7 +122,7 @@ for (const route of prerenderedRoutes) {
 }
 
 const vercelConfig = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
-const routeRewrites = ["/calculadora", "/servicios", "/directorio", "/zonas", "/checklist", "/faq"];
+const routeRewrites = ["/calculadora", "/servicios", "/directorio", "/zonas", "/checklist", "/faq", "/indisponible"];
 for (const route of routeRewrites) {
   const expectedDestination = route + "/index.html";
   if (!vercelConfig.rewrites.some((rewrite) => rewrite.source === route && rewrite.destination === expectedDestination)) {
